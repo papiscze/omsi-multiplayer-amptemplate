@@ -1,31 +1,528 @@
 [
   {
+    "DisplayName": "Server name",
+    "Description": "Shown to players in the server status and when they join.",
+    "FieldName": "ServerName",
+    "ParamFieldName": "server.name",
+    "Category": "General",
+    "InputType": "text",
+    "DefaultValue": "neoOMSI server",
+    "Subcategory": "General:general:-2"
+  },
+  {
+    "DisplayName": "MOTD",
+    "Description": "Message of the day, shown with the server name.",
+    "FieldName": "Motd",
+    "ParamFieldName": "server.motd",
+    "Category": "General",
+    "InputType": "text",
+    "DefaultValue": "Welcome! Drive safely.",
+    "Subcategory": "General:general:-2"
+  },
+  {
+    "DisplayName": "Max players",
+    "Description": "Player limit advertised in the server status, from 1 to 64. The session itself accepts up to 32 connected players.",
+    "FieldName": "$MaxUsers",
+    "ParamFieldName": "server.max_players",
+    "Category": "General",
+    "InputType": "number",
+    "minValue": "1",
+    "maxValue": "64",
+    "DefaultValue": "16",
+    "Subcategory": "Network:network:1"
+  },
+  {
+    "DisplayName": "Join password",
+    "Description": "Password players enter when joining. Leave empty for public joins.",
+    "FieldName": "JoinPassword",
+    "ParamFieldName": "server.join_password",
+    "Category": "General",
+    "InputType": "password",
+    "DefaultValue": "",
+    "Subcategory": "Administration:admin:2"
+  },
+  {
+    "DisplayName": "Admin password",
+    "Description": "Password for in-game administration and the local gateway's POST /admin endpoint. Leave blank to disable admin access.",
+    "FieldName": "AdminPassword",
+    "ParamFieldName": "server.admin_password",
+    "Category": "General",
+    "InputType": "password",
+    "DefaultValue": "",
+    "Subcategory": "Administration:admin:2"
+  },
+  {
+    "DisplayName": "Required buses",
+    "Description": "Bus files the server and players must have. 'ailist' uses the map's AI list, 'none' skips the check. Enter a bus path (e.g. Vehicles/MAN_SD200/MAN_SD77.bus) to require a single specific bus; for several, edit server.toml directly as a list.",
+    "FieldName": "RequiredBuses",
+    "ParamFieldName": "server.required_buses",
+    "Category": "General",
+    "InputType": "text",
+    "DefaultValue": "ailist",
+    "Subcategory": "General:general:-2"
+  },
+  {
+    "DisplayName": "Share player positions",
+    "Description": "Allows GET /players to show names, buses, lines, and positions.",
+    "FieldName": "SharePositions",
+    "ParamFieldName": "server.share_positions",
+    "Category": "General",
+    "InputType": "checkbox",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    },
+    "DefaultValue": "False",
+    "Subcategory": "Network:network:1"
+  },
+  {
+    "DisplayName": "Game port (UDP)",
+    "Description": "UDP port for game traffic; TCP on the same number for map downloads.",
+    "FieldName": "Port",
+    "ParamFieldName": "network.port",
+    "Category": "General",
+    "InputType": "number",
+    "minValue": "1",
+    "maxValue": "65535",
+    "DefaultValue": "27015",
+    "Subcategory": "Network:network:1"
+  },
+  {
+    "DisplayName": "Web port",
+    "Description": "TCP port for the status page and WebSocket gateway.",
+    "FieldName": "WebPort",
+    "ParamFieldName": "network.web_port",
+    "Category": "General",
+    "InputType": "number",
+    "minValue": "1",
+    "maxValue": "65535",
+    "DefaultValue": "27025",
+    "Subcategory": "Network:network:1"
+  },
+  {
+    "DisplayName": "Admin port",
+    "Description": "TCP port for the local admin panel. Set to 0 to disable it. Keep this port local - do not forward it.",
+    "FieldName": "AdminPort",
+    "ParamFieldName": "network.admin_port",
+    "Category": "General",
+    "InputType": "number",
+    "minValue": "0",
+    "maxValue": "65535",
+    "DefaultValue": "27035",
+    "Subcategory": "Network:network:1"
+  },
+  {
+    "DisplayName": "Enable Cloudflare quick tunnel",
+    "Description": "Starts a temporary Cloudflare quick tunnel so players can join over WebSocket without port forwarding. The address changes every time the server starts.",
+    "FieldName": "Tunnel",
+    "ParamFieldName": "network.tunnel",
+    "Category": "General",
+    "InputType": "checkbox",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    },
+    "DefaultValue": "True",
+    "Subcategory": "Network:network:1"
+  },
+  {
+    "DisplayName": "Map",
+    "Description": "Map path relative to the OMSI 2 folder.",
+    "FieldName": "Map",
+    "ParamFieldName": "world.map",
+    "Category": "General",
+    "InputType": "text",
+    "Required": true,
+    "DefaultValue": "maps/Berlin-Spandau/global.cfg",
+    "Subcategory": "General:general:-2"
+  },
+  {
+    "DisplayName": "Date",
+    "Description": "Start date as YYYY-MM-DD. Leave empty for the default date.",
+    "FieldName": "Date",
+    "ParamFieldName": "world.date",
+    "Category": "General",
+    "InputType": "text",
+    "DefaultValue": "",
+    "Subcategory": "World:world:-1"
+  },
+  {
+    "DisplayName": "Time",
+    "Description": "Time of day at start, as HH:MM.",
+    "FieldName": "Time",
+    "ParamFieldName": "world.time",
+    "Category": "General",
+    "InputType": "text",
+    "DefaultValue": "08:00",
+    "Subcategory": "World:world:-1"
+  },
+  {
+    "DisplayName": "Weather",
+    "Description": "A preset, an OMSI 2 weather file such as Weather/Bodennebel.owt, or 'cycle' to cycle through allowed weather. Empty uses the map's default.",
+    "FieldName": "Weather",
+    "ParamFieldName": "world.weather",
+    "Category": "General",
+    "InputType": "text",
+    "DefaultValue": "",
+    "Subcategory": "World:world:-1"
+  },
+  {
+    "DisplayName": "Traffic density",
+    "Description": "Random traffic level, 0 to 200.",
+    "FieldName": "Traffic",
+    "ParamFieldName": "world.traffic",
+    "Category": "General",
+    "InputType": "number",
+    "minValue": "0",
+    "maxValue": "200",
+    "DefaultValue": "30",
+    "Subcategory": "World:world:-1"
+  },
+  {
+    "DisplayName": "Timetable",
+    "Description": "Enable scheduled AI buses.",
+    "FieldName": "Timetable",
+    "ParamFieldName": "world.timetable",
+    "Category": "General",
+    "InputType": "checkbox",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    },
+    "DefaultValue": "True",
+    "Subcategory": "World:world:-1"
+  },
+  {
+    "DisplayName": "Passengers",
+    "Description": "Enable waiting and onboard passengers.",
+    "FieldName": "Passengers",
+    "ParamFieldName": "world.passengers",
+    "Category": "General",
+    "InputType": "checkbox",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    },
+    "DefaultValue": "True",
+    "Subcategory": "World:world:-1"
+  },
+  {
+    "DisplayName": "Interest radius",
+    "Description": "How many map tiles around the map's first entry point stay loaded. 0 loads the whole map.",
+    "FieldName": "Radius",
+    "ParamFieldName": "world.radius",
+    "Category": "General",
+    "InputType": "number",
+    "minValue": "0",
+    "DefaultValue": "0",
+    "Subcategory": "Network:network:1"
+  },
+  {
+    "DisplayName": "Passenger density",
+    "Description": "Multiplier for the map's passenger demand, from 0.0 to 3.0.",
+    "FieldName": "PassengerDensity",
+    "ParamFieldName": "passengers.density",
+    "Category": "General",
+    "InputType": "number",
+    "minValue": "0",
+    "maxValue": "3",
+    "DefaultValue": "1.0",
+    "Subcategory": "World:world:-1"
+  },
+  {
+    "DisplayName": "AI max people",
+    "Description": "Cap on simulated people (waiting, walking and riding).",
+    "FieldName": "AiMaxHumans",
+    "ParamFieldName": "passengers.max_humans",
+    "Category": "General",
+    "InputType": "number",
+    "minValue": "0",
+    "DefaultValue": "200",
+    "Subcategory": "World:world:-1"
+  },
+  {
+    "DisplayName": "Passenger models",
+    "Description": "'auto' uses Realistic Pax when installed and falls back to installed models. Set 'installed' or 'realistic' to choose explicitly.",
+    "FieldName": "PassengerModels",
+    "ParamFieldName": "passengers.models",
+    "Category": "General",
+    "InputType": "enum",
+    "EnumValues": {
+      "auto": "Auto",
+      "installed": "Installed",
+      "realistic": "Realistic Pax"
+    },
+    "DefaultValue": "auto",
+    "Subcategory": "World:world:-1"
+  },
+  {
+    "DisplayName": "AI random traffic factor",
+    "Description": "Multiplier for unscheduled traffic, from 0.0 to 3.0.",
+    "FieldName": "AiUnschedFactor",
+    "ParamFieldName": "ai.unsched_factor",
+    "Category": "General",
+    "InputType": "number",
+    "minValue": "0",
+    "maxValue": "3",
+    "DefaultValue": "1.0",
+    "Subcategory": "World:world:-1"
+  },
+  {
+    "DisplayName": "AI max scheduled vehicles",
+    "Description": "Cap on scheduled (timetable) AI vehicles. 0 is unlimited, -1 disables them.",
+    "FieldName": "AiMaxScheduled",
+    "ParamFieldName": "ai.max_scheduled",
+    "Category": "General",
+    "InputType": "number",
+    "minValue": "-1",
+    "DefaultValue": "0",
+    "Subcategory": "World:world:-1"
+  },
+  {
+    "DisplayName": "AI schedule priority",
+    "Description": "Highest timetable priority number to include. 0 uses the OMSI installation's own setting; 1 to 4 override it.",
+    "FieldName": "AiSchedulePriority",
+    "ParamFieldName": "ai.schedule_priority",
+    "Category": "General",
+    "InputType": "number",
+    "minValue": "0",
+    "maxValue": "4",
+    "DefaultValue": "0",
+    "Subcategory": "World:world:-1"
+  },
+  {
+    "DisplayName": "AI max parked vehicles",
+    "Description": "Cap on parked vehicles. 0 is unlimited, -1 disables them.",
+    "FieldName": "AiMaxParked",
+    "ParamFieldName": "ai.max_parked",
+    "Category": "General",
+    "InputType": "number",
+    "minValue": "-1",
+    "DefaultValue": "0",
+    "Subcategory": "World:world:-1"
+  },
+  {
+    "DisplayName": "Follow real time",
+    "Description": "The world clock follows this machine's real date and time. Date/Time above then only set the very first moment, and Clock speed and the administrators' clock controls are ignored.",
+    "FieldName": "RealTime",
+    "ParamFieldName": "clock.real_time",
+    "Category": "General",
+    "InputType": "checkbox",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    },
+    "DefaultValue": "False",
+    "Subcategory": "World:world:-1"
+  },
+  {
+    "DisplayName": "Clock speed",
+    "Description": "How fast the world clock runs: 1 is normal speed, 2 twice as fast, up to 30. Ignored in real-time mode.",
+    "FieldName": "TimeSpeed",
+    "ParamFieldName": "clock.speed",
+    "Category": "General",
+    "InputType": "number",
+    "minValue": "1",
+    "maxValue": "30",
+    "DefaultValue": "1.0",
+    "Subcategory": "World:world:-1"
+  },
+  {
+    "DisplayName": "Sync weather to real METAR",
+    "Description": "Follows the real weather report (METAR) of an airport, refreshed every ten minutes. Weather above then only sets the first moment, and administrators cannot change the weather.",
+    "FieldName": "MetarSync",
+    "ParamFieldName": "metar.sync",
+    "Category": "General",
+    "InputType": "checkbox",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    },
+    "DefaultValue": "False",
+    "Subcategory": "World:world:-1"
+  },
+  {
+    "DisplayName": "METAR station (ICAO code)",
+    "Description": "Airport ICAO code to sync weather from, e.g. EDDB. Leave blank to use the one nearest the map.",
+    "FieldName": "MetarStation",
+    "ParamFieldName": "metar.station",
+    "Category": "General",
+    "InputType": "text",
+    "DefaultValue": "",
+    "Subcategory": "World:world:-1"
+  },
+  {
+    "DisplayName": "Voice chat",
+    "Description": "Allow proximity voice chat between players. The dispatch radio reaches everybody. The server passes voices on without recording them.",
+    "FieldName": "Voice",
+    "ParamFieldName": "voice.enabled",
+    "Category": "General",
+    "InputType": "checkbox",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    },
+    "DefaultValue": "True",
+    "Subcategory": "Voice Chat:voice:3"
+  },
+  {
+    "DisplayName": "Voice range (metres)",
+    "Description": "How far a voice carries, in metres, 5 to 500. Closed bus doors muffle it.",
+    "FieldName": "VoiceRange",
+    "ParamFieldName": "voice.range",
+    "Category": "General",
+    "InputType": "number",
+    "minValue": "5",
+    "maxValue": "500",
+    "DefaultValue": "60.0",
+    "Suffix": "m",
+    "Subcategory": "Voice Chat:voice:3"
+  },
+  {
+    "DisplayName": "Check for updates",
+    "Description": "Checks Atlas and reports in the log when a newer version is available.",
+    "FieldName": "UpdateCheck",
+    "ParamFieldName": "update.check",
+    "Category": "General",
+    "InputType": "checkbox",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    },
+    "DefaultValue": "True",
+    "Subcategory": "Updates:updates:4"
+  },
+  {
+    "DisplayName": "Update channel",
+    "Description": "Release channel to check: 'auto' follows the running build's channel, or choose stable, rc or nightly explicitly. Automatic updates do not downgrade.",
+    "FieldName": "UpdateChannel",
+    "ParamFieldName": "update.channel",
+    "Category": "General",
+    "InputType": "enum",
+    "EnumValues": {
+      "auto": "Auto (follow this build)",
+      "stable": "Stable",
+      "rc": "Release Candidate",
+      "nightly": "Nightly"
+    },
+    "DefaultValue": "auto",
+    "Subcategory": "Updates:updates:4"
+  },
+  {
+    "DisplayName": "Install updates automatically",
+    "Description": "Downloads and stages updates automatically rather than only checking. Use AMP's own Update button for a controlled update instead if you prefer not to let the server update itself unattended.",
+    "FieldName": "UpdateAuto",
+    "ParamFieldName": "update.auto",
+    "Category": "General",
+    "InputType": "checkbox",
+    "EnumValues": {
+      "False": "false",
+      "True": "true"
+    },
+    "DefaultValue": "False",
+    "Subcategory": "Updates:updates:4"
+  },
+  {
+    "DisplayName": "Update: when to install",
+    "Description": "When to install a staged update and restart. 'empty' waits for players to leave, 'countdown' warns players before restarting, 'now' restarts immediately, 'approval' waits for a manual update install command, 'scheduled' waits for the time below (UTC).",
+    "FieldName": "UpdateWhen",
+    "ParamFieldName": "update.when",
+    "Category": "General",
+    "InputType": "enum",
+    "EnumValues": {
+      "empty": "When empty",
+      "countdown": "Countdown warning",
+      "now": "Immediately",
+      "approval": "Wait for approval",
+      "scheduled": "At a scheduled time"
+    },
+    "DefaultValue": "empty",
+    "Subcategory": "Updates:updates:4"
+  },
+  {
+    "DisplayName": "Update: scheduled time (UTC)",
+    "Description": "Time to install a staged update, as HH:MM in UTC. Only used when 'Update: when to install' is set to 'At a scheduled time'.",
+    "FieldName": "UpdateInstallAtUtc",
+    "ParamFieldName": "update.install_at_utc",
+    "Category": "General",
+    "InputType": "text",
+    "DefaultValue": "",
+    "Subcategory": "Updates:updates:4"
+  },
+  {
+    "DisplayName": "Update: countdown (seconds)",
+    "Description": "Warning countdown in chat before restarting with connected players, 0 to 3600. Only used with the countdown install option.",
+    "FieldName": "UpdateCountdownSeconds",
+    "ParamFieldName": "update.countdown_seconds",
+    "Category": "General",
+    "InputType": "number",
+    "minValue": "0",
+    "maxValue": "3600",
+    "DefaultValue": "300",
+    "Suffix": "s",
+    "Subcategory": "Updates:updates:4"
+  },
+  {
+    "DisplayName": "Update: max wait for empty server (minutes)",
+    "Description": "Maximum time to wait for an empty server before starting the countdown, 0 to 10080. 0 waits indefinitely. Only used with the 'When empty' install option.",
+    "FieldName": "UpdateMaxWaitMinutes",
+    "ParamFieldName": "update.max_wait_minutes",
+    "Category": "General",
+    "InputType": "number",
+    "minValue": "0",
+    "maxValue": "10080",
+    "DefaultValue": "0",
+    "Suffix": "min",
+    "Subcategory": "Updates:updates:4"
+  },
+  {
+    "DisplayName": "Update: check interval (minutes)",
+    "Description": "Time between automatic update checks in minutes, 15 to 1440.",
+    "FieldName": "UpdateIntervalMinutes",
+    "ParamFieldName": "update.interval_minutes",
+    "Category": "General",
+    "InputType": "number",
+    "minValue": "15",
+    "maxValue": "1440",
+    "DefaultValue": "60",
+    "Suffix": "min",
+    "Subcategory": "Updates:updates:4"
+  },
+  {
+    "DisplayName": "Update: restart method",
+    "Description": "'self' restarts the server in place after installing an update. 'exit' stops it cleanly so an external supervisor (systemd, Docker, or a Windows service) restarts the updated binary - use this if AMP or your host already restarts a stopped instance automatically; otherwise prefer 'self'.",
+    "FieldName": "UpdateRestart",
+    "ParamFieldName": "update.restart",
+    "Category": "General",
+    "InputType": "enum",
+    "EnumValues": {
+      "self": "Restart in place",
+      "exit": "Exit for external supervisor"
+    },
+    "DefaultValue": "self",
+    "Subcategory": "Updates:updates:4"
+  },
+  {
+    "DisplayName": "OMSI 2 installation path",
+    "Description": "Path to the original OMSI 2 installation that this server will use for its map, vehicle and mod content (the folder containing Omsi.exe, maps and Vehicles). Relative to this instance's working directory, e.g. ./omsi2 if you uploaded the installation into a folder named omsi2 here; an absolute path also works.",
+    "FieldName": "OMSI2Path",
+    "Category": "General",
+    "InputType": "text",
+    "IncludeInCommandLine": false,
+    "Required": true,
+    "DefaultValue": "",
+    "Subcategory": "General:general:-2"
+  },
+  {
     "DisplayName": "neoOMSI version",
-    "Description": "The release version to download, e.g. 0.2.0-nightly.g2c75ea4f (see https://github.com/neoOMSI/neoOMSI/releases for the latest nightly tag). Change this and click Update to switch versions.",
+    "Description": "The release tag to download, e.g. 0.4.0 for a stable release or 0.4.0-nightly.g5e292eb8 for a nightly build (see https://github.com/neoOMSI/neoOMSI/releases for the latest). Change this and click Update to switch versions.",
     "FieldName": "ServerVersion",
     "Category": "General",
     "InputType": "text",
     "IncludeInCommandLine": false,
     "Required": true,
-    "DefaultValue": "0.2.0-nightly.g2c75ea4f",
+    "DefaultValue": "0.4.0",
     "Subcategory": "General:general:-2"
-  },
-  {
-    "DisplayName": "Disable Server Download",
-    "Category": "General",
-    "Description": "If set, the server files will not be automatically downloaded when the instance is updated. Turn this on if you upload the server files yourself (e.g. manually, or because this instance has no outbound internet access). Leave it off for the normal behaviour: Update downloads the selected version only if it isn't already installed.",
-    "Keywords": "disable,server,download,manual,disable-server-download",
-    "FieldName": "DisableServerDownload",
-    "InputType": "checkbox",
-    "ParamFieldName": "DisableServerDownload",
-    "IncludeInCommandLine": false,
-    "ExcludeFromImport": true,
-    "EnumValues": {
-      "False": "false",
-      "True": "true"
-    },
-    "DefaultValue": "false",
-    "Subcategory": "Updates:updates:4"
   },
   {
     "DisplayName": "Software rendering backend",
@@ -42,104 +539,6 @@
     "Subcategory": "General:general:-2"
   },
   {
-    "DisplayName": "OMSI 2 installation path",
-    "Description": "Path to the original OMSI 2 installation that this server will use for its map, vehicle and mod content (the folder containing Omsi.exe, maps and Vehicles). Relative to this instance's working directory, e.g. ./omsi2 if you uploaded the installation into a folder named omsi2 here; an absolute path also works.",
-    "FieldName": "OMSI2Path",
-    "Category": "General",
-    "InputType": "text",
-    "IncludeInCommandLine": false,
-    "Required": true,
-    "DefaultValue": "",
-    "Subcategory": "General:general:-2"
-  },
-  {
-    "DisplayName": "Server name",
-    "Description": "Shown in the launcher's server list and to players when they join.",
-    "FieldName": "ServerName",
-    "ParamFieldName": "name",
-    "Category": "General",
-    "InputType": "text",
-    "DefaultValue": "neoOMSI Server",
-    "Subcategory": "General:general:-2"
-  },
-  {
-    "DisplayName": "MOTD",
-    "Description": "Message of the day shown to joining players.",
-    "FieldName": "Motd",
-    "ParamFieldName": "motd",
-    "Category": "General",
-    "InputType": "text",
-    "DefaultValue": "Welcome to neoOMSI",
-    "Subcategory": "General:general:-2"
-  },
-  {
-    "DisplayName": "Map",
-    "Description": "Path to the map's global.cfg, relative to the OMSI 2 folder, e.g. maps/Berlin-Spandau/global.cfg.",
-    "FieldName": "Map",
-    "ParamFieldName": "map",
-    "Category": "General",
-    "InputType": "text",
-    "Required": true,
-    "DefaultValue": "maps/Grundorf/global.cfg",
-    "Subcategory": "General:general:-2"
-  },
-  {
-    "DisplayName": "Allowed vehicles",
-    "Description": "Buses players may drive, separated by ; (e.g. Vehicles/MAN_SD200/MAN_SD77.bus). Leave blank to allow every bus installed on the server. The players' vehicle menu offers only these, and a player driving another bus is sent away.",
-    "FieldName": "Vehicles",
-    "ParamFieldName": "vehicles",
-    "Category": "General",
-    "InputType": "text",
-    "DefaultValue": "",
-    "Subcategory": "General:general:-2"
-  },
-  {
-    "DisplayName": "Date",
-    "Description": "The world date the session starts at.",
-    "FieldName": "Date",
-    "ParamFieldName": "date",
-    "Category": "General",
-    "InputType": "text",
-    "DefaultValue": "2026-01-01",
-    "Subcategory": "World:world:-1"
-  },
-  {
-    "DisplayName": "Time",
-    "Description": "The world clock time the session starts at.",
-    "FieldName": "Time",
-    "ParamFieldName": "time",
-    "Category": "General",
-    "InputType": "text",
-    "DefaultValue": "08:00",
-    "Subcategory": "World:world:-1"
-  },
-  {
-    "DisplayName": "Clock speed",
-    "Description": "How fast the world clock runs: 1 = real time, 2 = twice as fast, up to 30. Ignored when 'Follow real time' is on.",
-    "FieldName": "TimeSpeed",
-    "ParamFieldName": "time_speed",
-    "Category": "General",
-    "InputType": "number",
-    "minValue": "1",
-    "maxValue": "30",
-    "DefaultValue": "1",
-    "Subcategory": "World:world:-1"
-  },
-  {
-    "DisplayName": "Follow real time",
-    "Description": "The world clock follows this machine's real date and time. Date/Time above then only set the very first moment, and Clock speed and an admin's clock command are ignored.",
-    "FieldName": "RealTime",
-    "ParamFieldName": "real_time",
-    "Category": "General",
-    "InputType": "checkbox",
-    "EnumValues": {
-      "False": "0",
-      "True": "1"
-    },
-    "DefaultValue": "False",
-    "Subcategory": "World:world:-1"
-  },
-  {
     "DisplayName": "Time zone",
     "Description": "IANA time zone the server's clock uses (e.g. Europe/Prague, Europe/Berlin, UTC). Matters mainly with 'Follow real time' on: the container usually runs in UTC by default, so the in-game clock can otherwise be hours off from your own.",
     "FieldName": "TimeZone",
@@ -150,189 +549,20 @@
     "Subcategory": "World:world:-1"
   },
   {
-    "DisplayName": "Weather",
-    "Description": "A weather file (e.g. Weather/#CAVOK.owt) or 'auto' to cycle weather automatically.",
-    "FieldName": "Weather",
-    "ParamFieldName": "weather",
-    "Category": "General",
-    "InputType": "text",
-    "DefaultValue": "auto",
-    "Subcategory": "World:world:-1"
-  },
-  {
-    "DisplayName": "Sync weather to real METAR",
-    "Description": "The weather follows the real METAR report of an airport, refreshed every ten minutes. Weather above then only sets the first moment, and admins cannot change it.",
-    "FieldName": "MetarSync",
-    "ParamFieldName": "metar_sync",
-    "Category": "General",
+    "DisplayName": "Disable Server Download",
+    "Category": "Updates",
+    "Description": "If set, the server files will not be automatically downloaded when the instance is updated. Turn this on if you upload the server files yourself (e.g. manually, or because this instance has no outbound internet access). Leave it off for the normal behaviour: Update downloads the selected version only if it isn't already installed.",
+    "Keywords": "disable,server,download,manual,disable-server-download",
+    "FieldName": "DisableServerDownload",
     "InputType": "checkbox",
+    "ParamFieldName": "DisableServerDownload",
+    "IncludeInCommandLine": false,
+    "ExcludeFromImport": true,
     "EnumValues": {
-      "False": "0",
-      "True": "1"
+      "False": "false",
+      "True": "true"
     },
-    "DefaultValue": "False",
-    "Subcategory": "World:world:-1"
-  },
-  {
-    "DisplayName": "METAR station (ICAO code)",
-    "Description": "Airport ICAO code to sync weather from, e.g. EDDB. Leave blank to use the one nearest the map. Only used when 'Sync weather to real METAR' is on.",
-    "FieldName": "MetarStation",
-    "ParamFieldName": "metar_station",
-    "Category": "General",
-    "InputType": "text",
-    "DefaultValue": "",
-    "Subcategory": "World:world:-1"
-  },
-  {
-    "DisplayName": "Traffic density",
-    "Description": "How much AI traffic the world simulates.",
-    "FieldName": "Traffic",
-    "ParamFieldName": "traffic",
-    "Category": "General",
-    "InputType": "number",
-    "minValue": "0",
-    "maxValue": "100",
-    "DefaultValue": "30",
-    "Subcategory": "World:world:-1"
-  },
-  {
-    "DisplayName": "Timetable",
-    "Description": "Enables simulated timetable buses.",
-    "FieldName": "Timetable",
-    "ParamFieldName": "timetable",
-    "Category": "General",
-    "InputType": "checkbox",
-    "EnumValues": {
-      "False": "0",
-      "True": "1"
-    },
-    "DefaultValue": "True",
-    "Subcategory": "World:world:-1"
-  },
-  {
-    "DisplayName": "Passengers",
-    "Description": "Enables simulated passengers at stops and aboard buses.",
-    "FieldName": "Passengers",
-    "ParamFieldName": "passengers",
-    "Category": "General",
-    "InputType": "checkbox",
-    "EnumValues": {
-      "False": "0",
-      "True": "1"
-    },
-    "DefaultValue": "True",
-    "Subcategory": "World:world:-1"
-  },
-  {
-    "DisplayName": "Game port (UDP)",
-    "Description": "The UDP port players connect to directly.",
-    "FieldName": "Port",
-    "ParamFieldName": "port",
-    "Category": "General",
-    "InputType": "number",
-    "minValue": "1",
-    "maxValue": "65535",
-    "DefaultValue": "27015",
-    "Subcategory": "Network:network:1"
-  },
-  {
-    "DisplayName": "Web port",
-    "Description": "HTTP/WebSocket port used for browser-based players, /status, /icon.png, /admin and /players.",
-    "FieldName": "WebPort",
-    "ParamFieldName": "web_port",
-    "Category": "General",
-    "InputType": "number",
-    "minValue": "1",
-    "maxValue": "65535",
-    "DefaultValue": "27025",
-    "Subcategory": "Network:network:1"
-  },
-  {
-    "DisplayName": "Max players",
-    "Description": "Maximum number of concurrent players.",
-    "FieldName": "$MaxUsers",
-    "ParamFieldName": "max_players",
-    "Category": "General",
-    "InputType": "number",
-    "minValue": "1",
-    "maxValue": "64",
-    "DefaultValue": "16",
-    "Subcategory": "Network:network:1",
-    "Keywords": "players,maxplayers,concurrent,max,maximum,limit"
-  },
-  {
-    "DisplayName": "Enable Cloudflare quick tunnel",
-    "Description": "Starts a free cloudflared quick tunnel so players can join over WebSocket without port forwarding.",
-    "FieldName": "Tunnel",
-    "ParamFieldName": "tunnel",
-    "Category": "General",
-    "InputType": "checkbox",
-    "EnumValues": {
-      "False": "0",
-      "True": "1"
-    },
-    "DefaultValue": "False",
-    "Subcategory": "Network:network:1"
-  },
-  {
-    "DisplayName": "Interest radius",
-    "Description": "Tile streaming radius around each player's bus, in metres. 0 loads the whole map.",
-    "FieldName": "Radius",
-    "ParamFieldName": "radius",
-    "Category": "General",
-    "InputType": "number",
-    "minValue": "0",
-    "DefaultValue": "0",
-    "Subcategory": "Network:network:1"
-  },
-  {
-    "DisplayName": "Share player positions",
-    "Description": "Enables GET /players (live map data: position, heading, speed). Off by default for privacy.",
-    "FieldName": "SharePositions",
-    "ParamFieldName": "share_positions",
-    "Category": "General",
-    "InputType": "checkbox",
-    "EnumValues": {
-      "False": "0",
-      "True": "1"
-    },
-    "DefaultValue": "False",
-    "Subcategory": "Network:network:1"
-  },
-  {
-    "DisplayName": "Admin password",
-    "Description": "Required to use POST /admin for remote admin commands (clock, weather, say, kick). Leave blank to disable remote admin.",
-    "FieldName": "AdminPassword",
-    "ParamFieldName": "admin_password",
-    "Category": "General",
-    "InputType": "password",
-    "DefaultValue": "",
-    "Subcategory": "Administration:admin:2"
-  },
-  {
-    "DisplayName": "Voice chat",
-    "Description": "Players talk to each other: a voice is heard up to Voice range metres away, muffled through a bus's closed doors. A dispatch radio reaches everybody. The server passes the voices on without listening to them.",
-    "FieldName": "Voice",
-    "ParamFieldName": "voice",
-    "Category": "General",
-    "InputType": "checkbox",
-    "EnumValues": {
-      "False": "0",
-      "True": "1"
-    },
-    "DefaultValue": "True",
-    "Subcategory": "Voice Chat:voice:3"
-  },
-  {
-    "DisplayName": "Voice range (metres)",
-    "Description": "Maximum distance players can hear each other, muffled through a bus's closed doors.",
-    "FieldName": "VoiceRange",
-    "ParamFieldName": "voice_range",
-    "Category": "General",
-    "InputType": "number",
-    "minValue": "1",
-    "DefaultValue": "60",
-    "Suffix": "m",
-    "Subcategory": "Voice Chat:voice:3"
+    "DefaultValue": "false",
+    "Subcategory": "Updates:updates:4"
   }
 ]

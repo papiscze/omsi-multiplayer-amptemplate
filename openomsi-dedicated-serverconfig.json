@@ -77,6 +77,16 @@
     "Subcategory": "General:general:-2"
   },
   {
+    "DisplayName": "Suggested plugins",
+    "Description": "Catalog ids of openOMSI plugins this server suggests to players, separated by ; (e.g. speed-warning). Players see them before joining and may install them from the catalog themselves - nobody is forced to, and the server never sends any plugin code.",
+    "FieldName": "Plugins",
+    "ParamFieldName": "plugins",
+    "Category": "General",
+    "InputType": "text",
+    "DefaultValue": "",
+    "Subcategory": "General:general:-2"
+  },
+  {
     "DisplayName": "Date",
     "Description": "The world date the session starts at.",
     "FieldName": "Date",
@@ -179,6 +189,20 @@
     "Subcategory": "World:world:-1"
   },
   {
+    "DisplayName": "AI drives through parked cars",
+    "Description": "Off: the AI stops behind a parked car blocking its lane and goes round it when it can. On: it drives straight through, as OMSI 2 itself does - useful for maps where a parked car has no way round and would hold up traffic for good.",
+    "FieldName": "AiDriveThroughParked",
+    "ParamFieldName": "ai_drive_through_parked",
+    "Category": "General",
+    "InputType": "checkbox",
+    "EnumValues": {
+      "False": "0",
+      "True": "1"
+    },
+    "DefaultValue": "False",
+    "Subcategory": "World:world:-1"
+  },
+  {
     "DisplayName": "Speed limit (km/h)",
     "Description": "Optional multiplayer RP road-speed governor. 0 disables it (default); otherwise choose 60, 75 or 80.",
     "FieldName": "SpeedLimitKmh",
@@ -235,6 +259,53 @@
     "Subcategory": "World:world:-1"
   },
   {
+    "DisplayName": "AI random traffic factor (%)",
+    "Description": "Percent of the map's own random-traffic density (100 = as the map says, 25 = a quarter, 300 at most). Leave blank to use this machine's own settings.cfg. Applies to the whole server, not per player.",
+    "FieldName": "AiUnschedFactor",
+    "ParamFieldName": "ai_unsched_factor",
+    "Category": "General",
+    "InputType": "number",
+    "minValue": "0",
+    "maxValue": "300",
+    "DefaultValue": "",
+    "Suffix": "%",
+    "Subcategory": "World:world:-1"
+  },
+  {
+    "DisplayName": "AI max scheduled vehicles",
+    "Description": "Timetable vehicles on the road at once, for the whole server (0 = no limit). Leave blank to use this machine's own settings.cfg.",
+    "FieldName": "AiMaxScheduled",
+    "ParamFieldName": "ai_max_scheduled",
+    "Category": "General",
+    "InputType": "number",
+    "minValue": "0",
+    "DefaultValue": "",
+    "Subcategory": "World:world:-1"
+  },
+  {
+    "DisplayName": "AI max parked cars",
+    "Description": "Parked cars in the loaded tiles, for the whole server (0 = every space, -1 = none at all). Leave blank to use this machine's own settings.cfg.",
+    "FieldName": "AiMaxParked",
+    "ParamFieldName": "ai_max_parked",
+    "Category": "General",
+    "InputType": "number",
+    "minValue": "-1",
+    "DefaultValue": "",
+    "Subcategory": "World:world:-1"
+  },
+  {
+    "DisplayName": "AI max people",
+    "Description": "People at once - waiting, walking and riding - for the whole server (1 to 4096; the game's own default is 200). Leave blank to use this machine's own settings.cfg. Raise with the number of players and the machine's CPU.",
+    "FieldName": "AiMaxHumans",
+    "ParamFieldName": "ai_max_humans",
+    "Category": "General",
+    "InputType": "number",
+    "minValue": "1",
+    "maxValue": "4096",
+    "DefaultValue": "",
+    "Subcategory": "World:world:-1"
+  },
+  {
     "DisplayName": "Game port (UDP)",
     "Description": "The UDP port players connect to directly.",
     "FieldName": "Port",
@@ -286,6 +357,16 @@
     "Subcategory": "Network:network:1"
   },
   {
+    "DisplayName": "Public address (without the tunnel)",
+    "Description": "The address players reach this server's web port at directly, without the tunnel: a game joining through the Cloudflare tunnel tries this first, since a quick tunnel breaks connections now and then. Leave blank to let the server find it itself (this machine's internet address, or what the internet sees if reachable - not behind a carrier's NAT/CGNAT). Give an address of your own (e.g. 1.2.3.4:27025 or a hostname), or 'off' to tell nobody. Told to anyone who asks the server's status, same as the join code.",
+    "FieldName": "PublicAddress",
+    "ParamFieldName": "public_address",
+    "Category": "General",
+    "InputType": "text",
+    "DefaultValue": "",
+    "Subcategory": "Network:network:1"
+  },
+  {
     "DisplayName": "Interest radius",
     "Description": "Tile streaming radius around each player's bus, in metres. 0 loads the whole map.",
     "FieldName": "Radius",
@@ -315,6 +396,20 @@
     "Description": "Enables GET /players (live map data: position, heading, speed). Off by default for privacy.",
     "FieldName": "SharePositions",
     "ParamFieldName": "share_positions",
+    "Category": "General",
+    "InputType": "checkbox",
+    "EnumValues": {
+      "False": "0",
+      "True": "1"
+    },
+    "DefaultValue": "False",
+    "Subcategory": "Network:network:1"
+  },
+  {
+    "DisplayName": "Share AI bus positions",
+    "Description": "Also exposes GET /buses with the AI timetable buses' positions, line, tour, trip and destination. Adds no player data.",
+    "FieldName": "ShareAi",
+    "ParamFieldName": "share_ai",
     "Category": "General",
     "InputType": "checkbox",
     "EnumValues": {
@@ -473,6 +568,18 @@
     "minValue": "1",
     "DefaultValue": "30",
     "Suffix": "days",
+    "Subcategory": "Content:content:5"
+  },
+  {
+    "DisplayName": "Parked uploaded buses shown in world",
+    "Description": "Uploaded buses stand in the world when nobody drives them, where their last driver left them (surviving a restart); a player who walks up to one can take it with the usual seat key. How many at once, one of each bus (0 = none, 536 at most - the game is told only the ones near the player, so distant ones cost nothing). Needs Accept vehicle uploads on. Players on an older release see them as other players' parked buses and cannot take them.",
+    "FieldName": "ParkedBuses",
+    "ParamFieldName": "parked_buses",
+    "Category": "General",
+    "InputType": "number",
+    "minValue": "0",
+    "maxValue": "536",
+    "DefaultValue": "0",
     "Subcategory": "Content:content:5"
   },
   {

@@ -1,37 +1,95 @@
 [
   {
-    "ConfigFile": "server.cfg",
-    "ConfigType": "kvp",
-    "ConfigFormat": "{0} = {1}",
+    "ConfigFile": "server.toml",
+    "ConfigType": "ini",
+    "ConfigFormat": "{0} = \"{1}\"",
     "AutoMap": false,
-    "Importable": true,
+    "Importable": false,
     "Subsections": [
       {
-        "Heading": "$root",
+        "Heading": "server",
         "SettingMappings": {
           "name": "ServerName",
           "motd": "Motd",
+          "max_players": "$MaxUsers",
+          "join_password": "JoinPassword",
+          "admin_password": "AdminPassword",
+          "required_buses": "RequiredBuses",
+          "share_positions": "SharePositions"
+        }
+      },
+      {
+        "Heading": "network",
+        "SettingMappings": {
+          "port": "Port",
+          "web_port": "WebPort",
+          "admin_port": "AdminPort",
+          "tunnel": "Tunnel"
+        }
+      },
+      {
+        "Heading": "world",
+        "SettingMappings": {
           "map": "Map",
-          "vehicles": "Vehicles",
           "date": "Date",
           "time": "Time",
-          "time_speed": "TimeSpeed",
-          "real_time": "RealTime",
           "weather": "Weather",
-          "metar_sync": "MetarSync",
-          "metar_station": "MetarStation",
           "traffic": "Traffic",
           "timetable": "Timetable",
           "passengers": "Passengers",
-          "port": "Port",
-          "web_port": "WebPort",
-          "max_players": "$MaxUsers",
-          "tunnel": "Tunnel",
-          "radius": "Radius",
-          "share_positions": "SharePositions",
-          "admin_password": "AdminPassword",
-          "voice": "Voice",
-          "voice_range": "VoiceRange"
+          "radius": "Radius"
+        }
+      },
+      {
+        "Heading": "passengers",
+        "SettingMappings": {
+          "density": "PassengerDensity",
+          "max_humans": "AiMaxHumans",
+          "models": "PassengerModels"
+        }
+      },
+      {
+        "Heading": "ai",
+        "SettingMappings": {
+          "unsched_factor": "AiUnschedFactor",
+          "max_scheduled": "AiMaxScheduled",
+          "schedule_priority": "AiSchedulePriority",
+          "max_parked": "AiMaxParked"
+        }
+      },
+      {
+        "Heading": "clock",
+        "SettingMappings": {
+          "real_time": "RealTime",
+          "speed": "TimeSpeed"
+        }
+      },
+      {
+        "Heading": "metar",
+        "SettingMappings": {
+          "sync": "MetarSync",
+          "station": "MetarStation"
+        }
+      },
+      {
+        "Heading": "voice",
+        "SettingMappings": {
+          "enabled": "Voice",
+          "range": "VoiceRange"
+        }
+      },
+      {
+        "Heading": "update",
+        "SettingMappings": {
+          "check": "UpdateCheck",
+          "channel": "UpdateChannel",
+          "auto": "UpdateAuto",
+          "when": "UpdateWhen",
+          "install_at_utc": "UpdateInstallAtUtc",
+          "countdown_seconds": "UpdateCountdownSeconds",
+          "max_wait_minutes": "UpdateMaxWaitMinutes",
+          "interval_minutes": "UpdateIntervalMinutes",
+          "restart": "UpdateRestart"
         }
       }
     ]
